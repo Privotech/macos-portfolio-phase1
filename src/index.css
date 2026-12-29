@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --macos-accent: #0a84ff;
+  --macos-red: #ff5f57;
+  --macos-yellow: #febc2e;
+  --macos-green: #28c840;
+
+  --macos-bg: #f5f5f7;
+  --macos-surface: rgba(255, 255, 255, 0.78);
+  --macos-surface-solid: #ffffff;
+  --macos-border: rgba(0, 0, 0, 0.12);
+  --macos-text: #1d1d1f;
+  --macos-muted: #6e6e73;
+  --macos-menubar: rgba(246, 246, 248, 0.68);
+  --macos-dock: rgba(255, 255, 255, 0.42);
+  --macos-dock-border: rgba(255, 255, 255, 0.62);
+  --macos-window: rgba(250, 250, 252, 0.88);
+  --macos-window-bar: rgba(242, 242, 246, 0.85);
+}
+
+.dark {
+  --macos-bg: #18181a;
+  --macos-surface: rgba(30, 30, 34, 0.82);
+  --macos-surface-solid: #1c1c1e;
+  --macos-border: rgba(255, 255, 255, 0.12);
+  --macos-text: #f5f5f7;
+  --macos-muted: #98989d;
+  --macos-menubar: rgba(16, 16, 18, 0.56);
+  --macos-dock: rgba(34, 34, 38, 0.46);
+  --macos-dock-border: rgba(255, 255, 255, 0.18);
+  --macos-window: rgba(28, 28, 30, 0.88);
+  --macos-window-bar: rgba(40, 40, 44, 0.88);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  color: var(--macos-text);
+  background: #000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer utilities {
+  .glass-menubar {
+    background: var(--macos-menubar);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-popover {
+    background: rgba(248, 248, 250, 0.84);
+    backdrop-filter: blur(36px) saturate(200%);
+    -webkit-backdrop-filter: blur(36px) saturate(200%);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  }
+
+  .dark .glass-popover {
+    background: rgba(34, 34, 38, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.56);
+  }
+
+  .glass-dock {
+    background: var(--macos-dock);
+    backdrop-filter: blur(32px) saturate(190%);
+    -webkit-backdrop-filter: blur(32px) saturate(190%);
+    border: 1px solid var(--macos-dock-border);
+    box-shadow:
+      0 14px 42px rgba(0, 0, 0, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .glass-window {
+    background: var(--macos-window);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid var(--macos-border);
+  }
+
+  .glass-widget {
+    background: rgba(22, 22, 26, 0.42);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.26);
+  }
+
+  .bg-macos-accent {
+    background-color: var(--macos-accent);
+  }
+
+  .text-macos-accent {
+    color: var(--macos-accent);
+  }
+
+  .scrollbar-macos {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 134, 0.35) transparent;
+  }
+
+  .scrollbar-macos::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-macos::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-macos::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 134, 0.32);
+    border-radius: 999px;
+  }
+
+  .scrollbar-macos::-webkit-scrollbar-thumb:hover {
+    background: rgba(128, 128, 134, 0.5);
+  }
+}
+
+.macos-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.macos-slider::-webkit-slider-runnable-track {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.macos-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.22);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes dockLaunchBounce {
+  0%, 100% { transform: translateY(0); }
+  28% { transform: translateY(-16px); }
+  56% { transform: translateY(0); }
+  78% { transform: translateY(-8px); }
+}
+
+.animate-dock-bounce {
+  animation: dockLaunchBounce 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dock-bounce {
+    animation: none;
+  }
+}
+
+::selection {
+  background: rgba(10, 132, 255, 0.35);
+  color: #fff;
+}
